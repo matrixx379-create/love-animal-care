@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Animal Care / लव एनिमल केयर</title>
+
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background:#f0f8ff;
+}
+
+/* Nav bar */
+nav{
+  background: linear-gradient(90deg, #4caf50, #81c784);
+  padding:15px;
+  text-align:center;
+}
+
+nav a{
+  color:white;
+  margin:20px;
+  font-size:18px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+nav a:hover{
+  color:#ffeb3b;
+  transition:0.3s;
+}
+
+/* Header */
+header{
+  background:url("farm.jpg");
+  background-size:cover;
+  padding:100px;
+  color:white;
+  text-align:center;
+  text-shadow: 2px 2px 6px black;
+}
+
+/* Sections */
+section{
+  padding:40px;
+  text-align:center;
+}
+
+section:nth-child(even){
+  background:#fffde7;
+}
+
+section:nth-child(odd){
+  background:#f0f8ff;
+}
+
+/* Cards */
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card{
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  width:230px;
+  margin:20px;
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(255,165,0,0.5);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.08);
+}
+
+/* Images */
+img{
+  width:200px;
+  height:150px;
+  border-radius:10px;
+}
+
+/* Buttons */
+button{
+  background: linear-gradient(90deg, #ff7043, #ffccbc);
+  color:white;
+  padding:12px 22px;
+  border:none;
+  border-radius:6px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:scale(1.05);
+  transition:0.3s;
+}
+
+/* Inputs */
+input,textarea,select{
+  padding:10px;
+  margin:10px;
+  width:260px;
+  border-radius:5px;
+  border:1px solid gray;
+}
+
+/* Photo preview */
+#preview{
+  margin-top:15px;
+  width:200px;
+  border-radius:10px;
+}
+
+/* Footer */
+footer{
+  background:#111;
+  color:white;
+  padding:25px;
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+
+<script>
+// Photo preview function
+function previewImage(event){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var output = document.getElementById('preview');
+    output.src = reader.result;
+  }
+  reader.readAsDataURL(event.target.files[0]);
+}
+
+// Simple AI suggestion function
+function suggestDisease(){
+  var animal = document.getElementById('animalType').value.toLowerCase();
+  var problem = document.getElementById('problemDesc').value.toLowerCase();
+  var suggestion = "Please contact doctor / कृपया डॉक्टर से संपर्क करें";
+  
+  if(animal.includes("cow") && problem.includes("not eating")){
+    suggestion = "Possible problem: Fever or digestion issue / संभावित समस्या: बुखार या पाचन समस्या";
+  }
+  else if(animal.includes("goat") && problem.includes("weak")){
+    suggestion = "Possible problem: Malnutrition / संभावित समस्या: पोषण की कमी";
+  }
+  else if(animal.includes("dog") && problem.includes("cough")){
+    suggestion = "Possible problem: Cold or infection / संभावित समस्या: सर्दी या संक्रमण";
+  }
+  
+  document.getElementById('aiSuggestion').innerText = suggestion;
+}
+</script>
+
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+<a href="#">Home / होम</a>
+<a href="#animals">Animals / जानवर</a>
+<a href="#services">Services / सेवाएँ</a>
+<a href="#upload">Upload Photo / फोटो भेजें</a>
+<a href="#contact">Contact / संपर्क</a>
+</nav>
+
+<!-- Header -->
+<header>
+<h1>🐾 Love Animal Care / लव एनिमल केयर</h1>
+<p>Professional Veterinary Service for Farm Animals / खेत के जानवरों के लिए पेशेवर पशु चिकित्सा सेवा</p>
+</header>
+
+<!-- Animals Section -->
+<section id="animals">
+<h2>Animals We Treat / हम जिन जानवरों का इलाज करते हैं</h2>
+<div class="container">
+
+<div class="card">
+<img src="cow.jpg" alt="Cow / गाय">
+<h3>Cow / गाय</h3>
+<p>Cow vaccination and disease treatment / गाय के रोगों का इलाज और टीकाकरण</p>
+</div>
+
+<div class="card">
+<img src="goat.jpg" alt="Goat / बकरी">
+<h3>Goat / बकरी</h3>
+<p>Goat health care and treatment / बकरी के स्वास्थ्य और इलाज की सेवाएं</p>
+</div>
+
+<div class="card">
+<img src="dog.jpg" alt="Dog / कुत्ता">
+<h3>Dog / कुत्ता</h3>
+<p>Dog vaccination and medical care / कुत्तों का टीकाकरण और चिकित्सा देखभाल</p>
+</div>
+
+<div class="card">
+<img src="horse.jpg" alt="Horse / घोड़ा">
+<h3>Horse / घोड़ा</h3>
+<p>Horse health check and treatment / घोड़े के स्वास्थ्य और इलाज की सेवा</p>
+</div>
+
+<div class="card">
+<img src="buffalo.jpg" alt="Buffalo / भैंस">
+<h3>Buffalo / भैंस</h3>
+<p>Buffalo vaccination and care / भैंस का टीकाकरण और देखभाल</p>
+</div>
+
+</div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+<h2>Our Services / हमारी सेवाएँ</h2>
+<p>✔ Animal health checkups / जानवरों की जाँच</p>
+<p>✔ Vaccination / टीकाकरण</p>
+<p>✔ Disease treatment / रोगों का इलाज</p>
+<p>✔ Emergency care / आपातकालीन सेवा</p>
+<p>✔ Advice for farmers / किसानों को सलाह</p>
+</section>
+
+<!-- Upload Photo Section -->
+<section id="upload">
+<h2>Send Animal Photo / जानवर की फोटो भेजें</h2>
+
+<input type="text" placeholder="Your Name / आपका नाम" id="farmerName"><br>
+<input type="text" placeholder="Animal Type / जानवर का प्रकार" id="animalType"><br>
+<textarea placeholder="Describe the problem / समस्या लिखें" id="problemDesc"></textarea><br>
+<input type="file" onchange="previewImage(event)"><br>
+<img id="preview"><br>
+
+<button type="button" onclick="suggestDisease()">Get Suggestion / सुझाव देखें</button><br>
+<p id="aiSuggestion" style="color:blue; font-weight:bold;"></p>
+
+</section>
+
+<!-- Emergency Call Section -->
+<section>
+<h2>Emergency Call / आपातकालीन कॉल</h2>
+<a href="tel:9123456789">
+<button>📞 Call Doctor / डॉक्टर को कॉल करें</button>
+</a>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+<h2>Book Appointment / अपॉइंटमेंट बुक करें</h2>
+
+<input type="text" placeholder="Your Name / आपका नाम"><br>
+<input type="text" placeholder="Animal / जानवर"><br>
+<textarea placeholder="Problem / समस्या"></textarea><br>
+<button>Submit / सबमिट करें</button>
+
+<p>📍 Visit us / हमारा पता: Village XYZ, District ABC, India</p>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>Love Animal Care Veterinary Clinic / लव एनिमल केयर क्लिनिक</p>
+<p>Helping farmers keep animals healthy / किसानों के जानवरों को स्वस्थ रखने में मदद</p>
+</footer>
+
+</body>
+</html>
